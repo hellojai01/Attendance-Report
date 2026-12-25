@@ -1,0 +1,396 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account mapped to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "AdminEmailAllowlist": {
+      "title": "AdminEmailAllowlist",
+      "description": "Email allowlist for granting admin panel access on Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Mardas employee master profile (no plaintext passwords stored).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 32
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "department": {
+          "type": "string",
+          "enum": ["Production", "Quality Control", "Maintenance", "Logistics", "Administration", "Engineering"]
+        },
+        "joiningDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Inactive"]
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "designation", "department", "joiningDate", "contactNumber", "email", "status", "username", "createdAt", "updatedAt"]
+    },
+    "EmployeeAuthMap": {
+      "title": "EmployeeAuthMap",
+      "description": "Lookup document keyed by lowercased employee email for Firestore Security Rules isolation.",
+      "type": "object",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Inactive"]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "designation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["employeeId", "email", "status", "name", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance and overtime record for an employee on a specific date.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "employeeId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 32
+        },
+        "employeeEmail": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "employeeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "designation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "attendanceStatus": {
+          "type": "string",
+          "enum": ["Present", "Absent", "Leave", "Weekly Off", "Annual Leave", "Sick Leave", "Public Holiday", "Half Day", "Pending"]
+        },
+        "otHours": {
+          "type": "number"
+        },
+        "otType": {
+          "type": "string",
+          "enum": ["Normal OT", "Holiday OT", "Other"]
+        },
+        "otException": {
+          "type": "boolean"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "enteredBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "date", "employeeId", "employeeEmail", "employeeName", "department", "designation", "attendanceStatus", "otHours", "otType", "remarks", "enteredBy", "lastUpdated"]
+    },
+    "MonthlyApproval": {
+      "title": "MonthlyApproval",
+      "description": "Monthly attendance & OT approval and publish workflow state keyed by YYYY-MM.",
+      "type": "object",
+      "properties": {
+        "monthKey": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$",
+          "maxLength": 7
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Approved", "Published"]
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "approvedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "publishedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reopenedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "reopenedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["monthKey", "status", "updatedBy", "notes", "updatedAt"]
+    },
+    "CompanySettings": {
+      "title": "CompanySettings",
+      "description": "Corporate details, branding, attendance/OT defaults, and report export settings.",
+      "type": "object",
+      "properties": {
+        "companyName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "legalName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "standardWorkingHours": {
+          "type": "number"
+        },
+        "financialYearLabel": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "pdfFooterText": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "excelHeaderNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "otDefaultType": {
+          "type": "string",
+          "enum": ["Normal OT", "Holiday OT", "Other"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["companyName", "legalName", "address", "phone", "email", "website", "logoUrl", "standardWorkingHours", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "performedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "required": ["id", "timestamp", "action", "performedBy", "details"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin accounts keyed by Firebase Auth UID."
+    },
+    "/adminEmails/{emailKey}": {
+      "schema": { "$ref": "#/entities/AdminEmailAllowlist" },
+      "description": "Allowlisted admin email addresses keyed by lowercased email."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employee master records keyed by unique Employee ID."
+    },
+    "/employeeAuthMap/{emailKey}": {
+      "schema": { "$ref": "#/entities/EmployeeAuthMap" },
+      "description": "Active/inactive employee lookup keyed by lowercased email for RBAC."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance and overtime records keyed by ATT-<EMP>-<YYYY-MM-DD>."
+    },
+    "/monthlyApprovals/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyApproval" },
+      "description": "Monthly approval and Employee Portal publication status keyed by YYYY-MM."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CompanySettings" },
+      "description": "System and corporate branding configuration."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail for administrative actions."
+    }
+  }
+}

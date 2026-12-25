@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback: serve index.html for direct URL navigation and page refreshes
+/* /index.html 200

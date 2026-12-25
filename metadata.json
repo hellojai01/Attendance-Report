@@ -1,0 +1,6 @@
+{
+  "name": "Al Mardas - Employee Attendance & OT Management System",
+  "description": "Professional Employee Attendance and Overtime Management System for Al Mardas Metal Products Manufacturing LLC",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,10 @@
+# Cloudflare Pages configuration (Free Plan - no credit card required)
+# Deploy directly with: npx wrangler pages deploy dist
+# Or connect your Git repository in Cloudflare Dashboard → Workers & Pages → Create → Pages.
+#
+# Note: No Cloudflare Workers, D1, KV, or R2 bindings are required because this app is a
+# pure client-side Vite SPA backed directly by Firebase Authentication & Firestore (free tier).
+
+name = "almardas-attendance-ot"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
